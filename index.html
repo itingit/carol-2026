@@ -784,7 +784,7 @@ And a happy New Year.`
 
     const STORAGE_KEY_LYRICS = "caroling_2026_north_lyrics_v2";
     const STORAGE_KEY_THEME = "caroling_2026_theme_v1";
-    const STORAGE_KEY_SIZE = "caroling_2026_lyric_size_v2";
+    const STORAGE_KEY_SIZE = "caroling_2026_lyric_size_v3";
 
     let customLyrics = {};
     try {
@@ -892,9 +892,9 @@ And a happy New Year.`
 
     // Lyric Font Size
     const sizeMap = {
-      sm: { size: "1.02rem", line: "1.8" },
-      md: { size: "1.25rem", line: "1.9" },
-      lg: { size: "1.62rem", line: "1.95" }
+      sm: { size: "1.62rem", line: "1.95" },
+      md: { size: "2.02rem", line: "2.0" },
+      lg: { size: "2.48rem", line: "2.05" }
     };
 
     function applyFontSize(sizeKey) {
@@ -909,7 +909,7 @@ And a happy New Year.`
       } catch (e) {}
     }
 
-    const savedSize = localStorage.getItem(STORAGE_KEY_SIZE) || "md";
+    const savedSize = localStorage.getItem(STORAGE_KEY_SIZE) || "sm";
     applyFontSize(savedSize);
 
     document.querySelectorAll(".size-btn").forEach((btn) => {
