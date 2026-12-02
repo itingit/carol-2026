@@ -328,6 +328,22 @@
       flex-shrink: 0;
     }
 
+    .schedule-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: var(--accent-gold-soft);
+      border: 1px dashed var(--accent-gold);
+      color: var(--accent-gold);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
     .links-footer {
       margin-top: 8px;
       text-align: center;
@@ -888,6 +904,12 @@ And a happy New Year.`
         </span>
       `;
       songLinksList.appendChild(card);
+      if (song.id === "song-2") {
+        const note = document.createElement("div");
+        note.className = "schedule-note";
+        note.textContent = "學飛45分鐘後回原位集合";
+        songLinksList.appendChild(note);
+      }
     });
 
     // Lyric Font Size
@@ -960,6 +982,9 @@ And a happy New Year.`
         const match = activeFilter === "all" || card.dataset.songId === activeFilter;
         card.classList.toggle("hidden", !match);
       });
+      document.querySelectorAll("[data-note-after]").forEach((note) => {
+        note.classList.toggle("hidden", activeFilter !== "all");
+      });
     }
 
     function renderLyrics() {
@@ -1011,6 +1036,13 @@ And a happy New Year.`
         `;
 
         lyricsContainer.appendChild(card);
+        if (song.id === "song-2") {
+          const note = document.createElement("div");
+          note.className = "schedule-note";
+          note.dataset.noteAfter = "song-2";
+          note.textContent = "學飛45分鐘後回原位集合";
+          lyricsContainer.appendChild(note);
+        }
       });
 
       updateCardVisibility();
