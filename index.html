@@ -344,6 +344,24 @@
       flex-shrink: 0;
     }
 
+    .cue-note {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--accent-red-soft);
+      border: 1px dashed var(--accent-red);
+      color: var(--accent-red);
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.55;
+      text-align: center;
+      white-space: pre-line;
+    }
+
     .links-footer {
       margin-top: 8px;
       text-align: center;
@@ -586,7 +604,7 @@
     }
   </style>
 </head>
-<body class="links-mode">
+<body class="lyrics-mode">
   <main class="app-shell">
     <header class="top-bar">
       <div class="brand-group">
@@ -599,24 +617,24 @@
     </header>
 
     <nav class="tab-bar" role="tablist" aria-label="頁面分頁">
-      <button type="button" class="tab-btn active" id="tabLinksBtn" role="tab" aria-selected="true" aria-controls="panelLinks">
+      <button type="button" class="tab-btn" id="tabLinksBtn" role="tab" aria-selected="false" aria-controls="panelLinks">
         <span>🎵</span>
         <span>歌曲連結</span>
       </button>
-      <button type="button" class="tab-btn" id="tabLyricsBtn" role="tab" aria-selected="false" aria-controls="panelLyrics">
+      <button type="button" class="tab-btn active" id="tabLyricsBtn" role="tab" aria-selected="true" aria-controls="panelLyrics">
         <span>📖</span>
         <span>歌曲歌詞</span>
       </button>
     </nav>
 
     <!-- 分頁 1：歌曲連結（單屏完整呈現） -->
-    <section class="tab-panel active" id="panelLinks" role="tabpanel" aria-labelledby="tabLinksBtn">
+    <section class="tab-panel" id="panelLinks" role="tabpanel" aria-labelledby="tabLinksBtn">
       <div class="song-list" id="songLinksList"></div>
       <footer class="links-footer">點擊歌曲即可開啟 YouTube 播放・切換上方分頁可查看歌詞</footer>
     </section>
 
     <!-- 分頁 2：歌曲歌詞 -->
-    <section class="tab-panel" id="panelLyrics" role="tabpanel" aria-labelledby="tabLyricsBtn">
+    <section class="tab-panel active" id="panelLyrics" role="tabpanel" aria-labelledby="tabLyricsBtn">
       <div class="lyrics-controls">
         <div class="filter-row" id="lyricFilterRow" role="group" aria-label="篩選歌曲歌詞"></div>
         <div class="toolbar-row">
@@ -698,7 +716,7 @@ So we say, “Merry Christmas” today.`
         id: "song-2",
         num: "2",
         title: "我為你而來",
-        subtitle: "主歌一至三・副歌",
+        subtitle: "主歌一至二・副歌",
         sourceNote: "來源：團隊提供歌詞",
         url: "https://youtube.com/watch?v=RLjIAf8g6zg&si=YOdYbsEJaKtaFweM",
         lyrics: `（1）
@@ -723,20 +741,6 @@ So we say, “Merry Christmas” today.`
 內心得平和
 要去，使人和睦，像光照路，
 神兒女蒙福
-
-我為你而來，帶給你真愛
-我是世上的亮光，你信我名永生永在
-我為你而來，擁抱你入懷
-天國的門為你開，我為你而來
-
-（3）
-祢手將我托住，派天使保護
-禱告求神幫助，主為我伸訴
-
-祢說，去使萬民，做主門徒，
-同享天國福
-宣揚，主是真理，生命道路，
-耶穌是基督
 
 我為你而來，帶給你真愛
 我是世上的亮光，你信我名永生永在
@@ -768,11 +772,23 @@ So we say, “Merry Christmas” today.`
 雖然我脆弱，愛使我剛強
 你無時無刻，感動我的靈去說
 
+（副歌）
+就像一棵樹，栽於溪水旁
+我切切渴求你的愛
+我如此想要，每一刻對你說
+我要對你輕唱，I Need Your Love!
+
 （3/3）
 你付出所有，為要拯救我
 捨命上十架，背負我所有的錯
 該如何回報，你所有的愛
-我願意每天，全心全意為你活`
+我願意每天，全心全意為你活
+
+（副歌）
+就像一棵樹，栽於溪水旁
+我切切渴求你的愛
+我如此想要，每一刻對你說
+我要對你輕唱，I Need Your Love!`
       },
       {
         id: "song-4",
@@ -798,7 +814,7 @@ And a happy New Year.`
       }
     ];
 
-    const STORAGE_KEY_LYRICS = "caroling_2026_north_lyrics_v2";
+    const STORAGE_KEY_LYRICS = "caroling_2026_north_lyrics_v3";
     const STORAGE_KEY_THEME = "caroling_2026_theme_v1";
     const STORAGE_KEY_SIZE = "caroling_2026_lyric_size_v3";
 
@@ -1036,12 +1052,39 @@ And a happy New Year.`
         `;
 
         lyricsContainer.appendChild(card);
+        if (song.id === "song-1") {
+          const cue1 = document.createElement("div");
+          cue1.className = "cue-note";
+          cue1.dataset.noteAfter = "song-1";
+          cue1.textContent = "領唱：「1、2、3」\n全體：「聖誕快樂！」";
+          lyricsContainer.appendChild(cue1);
+        }
         if (song.id === "song-2") {
+          const cue2 = document.createElement("div");
+          cue2.className = "cue-note";
+          cue2.dataset.noteAfter = "song-2";
+          cue2.textContent = "領唱：「1、2、3」\n全體：「聖誕快樂！耶穌愛你!」";
+          lyricsContainer.appendChild(cue2);
+
           const note = document.createElement("div");
           note.className = "schedule-note";
           note.dataset.noteAfter = "song-2";
           note.textContent = "學飛45分鐘後回原位集合";
           lyricsContainer.appendChild(note);
+        }
+        if (song.id === "song-3") {
+          const cue3 = document.createElement("div");
+          cue3.className = "cue-note";
+          cue3.dataset.noteAfter = "song-3";
+          cue3.textContent = "直接接下一首歌";
+          lyricsContainer.appendChild(cue3);
+        }
+        if (song.id === "song-4") {
+          const cue4 = document.createElement("div");
+          cue4.className = "cue-note";
+          cue4.dataset.noteAfter = "song-4";
+          cue4.textContent = "領唱：「1、2、3」\n全體：「聖誕快樂！耶穌愛你!」";
+          lyricsContainer.appendChild(cue4);
         }
       });
 
