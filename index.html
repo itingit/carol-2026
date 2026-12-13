@@ -472,7 +472,8 @@
       box-shadow: var(--shadow-card);
     }
 
-    .lyric-card.hidden {
+    .lyric-card.hidden,
+    .cue-note.hidden {
       display: none;
     }
 
@@ -920,12 +921,6 @@ And a happy New Year.`
         </span>
       `;
       songLinksList.appendChild(card);
-      if (song.id === "song-2") {
-        const note = document.createElement("div");
-        note.className = "schedule-note";
-        note.textContent = "學飛45分鐘後回原位集合";
-        songLinksList.appendChild(note);
-      }
     });
 
     // Lyric Font Size
@@ -999,7 +994,8 @@ And a happy New Year.`
         card.classList.toggle("hidden", !match);
       });
       document.querySelectorAll("[data-note-after]").forEach((note) => {
-        note.classList.toggle("hidden", activeFilter !== "all");
+        const match = activeFilter === "all" || note.dataset.noteAfter === activeFilter;
+        note.classList.toggle("hidden", !match);
       });
     }
 
@@ -1065,12 +1061,6 @@ And a happy New Year.`
           cue2.dataset.noteAfter = "song-2";
           cue2.textContent = "領唱：「1、2、3」\n全體：「聖誕快樂！耶穌愛你!」";
           lyricsContainer.appendChild(cue2);
-
-          const note = document.createElement("div");
-          note.className = "schedule-note";
-          note.dataset.noteAfter = "song-2";
-          note.textContent = "學飛45分鐘後回原位集合";
-          lyricsContainer.appendChild(note);
         }
         if (song.id === "song-3") {
           const cue3 = document.createElement("div");
